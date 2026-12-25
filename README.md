@@ -22,3 +22,20 @@ PDF -> page-bounded chunks -> BM25 + embeddings -> rank fusion -> reranker
 - `confidence` is the model's own rating and is not calibrated.
 - Company is detected by name only ("AWS" or "iPhone" will not filter).
 - Embeddings are rebuilt at every start.
+
+## Retrieval results
+
+| Mode   | hit@6 | MRR  |
+|--------|-------|------|
+| bm25   | 9/9   | 0.70 |
+| dense  | 9/9   | 0.93 |
+| hybrid | 9/9   | 0.89 |
+| rerank | 9/9   | 0.94 |
+
+Measured on 9 factual questions, too few to separate dense, hybrid and rerank.
+
+## Failure found and fixed
+
+The second chunk of Apple's balance sheet (page 34) had figures but no title,
+units or dates. Table headings are now repeated on later chunks from the same
+page. BM25 still found all 9 answers, but its MRR was lower after the change.
