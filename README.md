@@ -35,6 +35,18 @@ Measured on 23 test lines (comparison questions count once per company).
 Synonyms were added after seeing failures, so these scores are optimistic.
 Dense and rerank are too close to separate. Hybrid scored below dense alone.
 
+### Held-out questions
+10 questions written after tuning and not used to change anything.
+
+| Mode   | hit@6 | MRR  |
+|--------|-------|------|
+| dense  | 9/10  | 0.62 |
+| rerank | 8/10  | 0.53 |
+
+Dense missed Amazon's advertising revenue. Rerank missed Apple's dividends paid
+and Amazon's technology and content spending. The reranker did not improve on
+dense retrieval here.
+
 ## What I found
 - **Split tables lost their headings.** Apple's balance sheet figures had no
   dates or units in the second chunk. Headings are now repeated on later chunks,

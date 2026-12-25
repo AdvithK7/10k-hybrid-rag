@@ -1,8 +1,9 @@
 """Retrieval hit rate per mode. Run: python -m eval.evaluate bm25 dense hybrid rerank"""
-import json, sys
+import json, os, sys
 from rag.pipeline import build_retriever, squash
 
-cases = [json.loads(l) for l in open("eval/questions.jsonl")]
+path = os.getenv("EVAL_FILE", "eval/questions.jsonl")
+cases = [json.loads(l) for l in open(path, encoding="utf-8-sig") if l.strip()]
 for mode in sys.argv[1:] or ["bm25"]:
     r = build_retriever(mode=mode)
     hits, rr, misses = 0, 0.0, []

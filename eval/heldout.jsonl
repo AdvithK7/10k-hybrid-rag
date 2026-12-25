@@ -1,0 +1,10 @@
+{"question": "How much did Apple sell in the Americas?", "company": "APPLE", "must_contain": "169,658"}
+{"question": "What did Apple pay out to shareholders as dividends?", "company": "APPLE", "must_contain": "14,841"}
+{"question": "How much cash did Apple generate from its operations?", "company": "APPLE", "must_contain": "122,151"}
+{"question": "What was revenue for Microsoft's Intelligent Cloud segment?", "company": "MICROSOFT", "must_contain": "87,907"}
+{"question": "What did Microsoft earn after all expenses and taxes?", "company": "MICROSOFT", "must_contain": "72,361"}
+{"question": "How much cash and cash equivalents did Microsoft have?", "company": "MICROSOFT", "must_contain": "34,704"}
+{"question": "What were Amazon's North America segment sales?", "company": "AMAZON", "must_contain": "315,880"}
+{"question": "What was Amazon's operating income or loss overall?", "company": "AMAZON", "must_contain": "12,248"}
+{"question": "How much did Amazon make from advertising?", "company": "AMAZON", "must_contain": "37,739"}
+{"question": "What did Amazon spend on technology and content?", "company": "AMAZON", "must_contain": "73,213"}
