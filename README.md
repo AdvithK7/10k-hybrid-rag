@@ -6,7 +6,7 @@ plain Python, without LangChain or LlamaIndex.
 
 ## How it works
 PDF -> page-bounded chunks -> BM25 + embeddings -> rank fusion -> reranker
--> Claude with a JSON Schema -> quote verification -> Pydantic response
+-> Gemini or Claude with a JSON Schema -> quote verification -> Pydantic response
 
 Answers include citations and a confidence rating, or return
 `insufficient_context`. An answer with an unverifiable quote is refused.
@@ -18,7 +18,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m unittest tests.test_core
 python -m eval.evaluate bm25 dense hybrid rerank
-$env:ANTHROPIC_API_KEY="your-key"
+$env:GEMINI_API_KEY="your_key"
 uvicorn app:app --reload
 ```
 Then open http://127.0.0.1:8000/docs.
@@ -56,6 +56,15 @@ dense retrieval here.
 - **A wider reranker shortlist did not help.** Raising it from 30 to 60
   candidates left the scores unchanged, so I reverted it.
 
+## Refusal check
+Run with Gemini (`gemini-3.5-flash-lite`) and dense retrieval.
+
+- 3 of 3 answerable questions were answered with the correct figures.
+- 3 of 3 unanswerable questions returned `insufficient_context`.
+
+This is a small check with fairly easy refusals. Harder near-misses, such as a
+year one filing does not cover, have not been tested.
+
 ## Known limits
 - Tables are read as plain text.
 - The synonym list is hand-written and covers only a few terms.
@@ -63,7 +72,8 @@ dense retrieval here.
 - `confidence` is the model's own rating and is not calibrated.
 - Company filtering works only when the company is named.
 - Embeddings are rebuilt at every start.
-- The live API and refusal behaviour have not been evaluated yet.
+- The live answer step has only been spot-checked, on Gemini. The Claude path
+  has not been run live.
 
 ## Data
 PDFs are copies from [FinanceBench](https://github.com/patronus-ai/financebench).
