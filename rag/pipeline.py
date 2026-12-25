@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 from .chunking import chunk_pdf
-from .llm import call_claude
+from .llm import call_llm
 from .retrieval import Retriever
 from .schema import Answer, ModelAnswer, Source
 
@@ -19,7 +19,7 @@ def squash(s):
 def refuse(reason=REFUSAL):
     return Answer(status="insufficient_context", answer=reason, confidence="low", citations=[])
 
-def answer(question, retriever, llm=call_claude):
+def answer(question, retriever, llm=call_llm):
     chunks = retriever.search(question)
     if not chunks:
         return refuse()
