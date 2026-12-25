@@ -1,41 +1,57 @@
 # 10-K Q&A: Hybrid RAG in plain Python
 
-Data: Apple FY2022, Microsoft FY2023, Amazon FY2022 10-K PDFs in `data/`
-(copies from the FinanceBench repo, https://github.com/patronus-ai/financebench).
+A question-answering API over three 10-K filings: Apple (FY2022), Microsoft
+(FY2023) and Amazon (FY2022). Retrieval, chunking and API retries are written in
+plain Python, without LangChain or LlamaIndex.
 
-## Run it (Python 3.10+)
-
-1. `python -m venv .venv` then `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`)
-2. `pip install -r requirements.txt`
-3. `python -m unittest tests.test_core`  (no API key needed)
-4. `python -m eval.evaluate bm25 dense hybrid rerank`  (first run downloads models)
-5. Set your key: `export ANTHROPIC_API_KEY=...` (PowerShell: `$env:ANTHROPIC_API_KEY="..."`)
-6. `uvicorn app:app --reload`, open http://127.0.0.1:8000/docs and try POST /ask
-
-## Flow
+## How it works
 PDF -> page-bounded chunks -> BM25 + embeddings -> rank fusion -> reranker
 -> Claude with a JSON Schema -> quote verification -> Pydantic response
 
-## Known limits
-- Tables are read as plain text; column headers can be separated from values.
-- A verified quote proves the text exists, not that it supports the answer.
-- `confidence` is the model's own rating and is not calibrated.
-- Company is detected by name only ("AWS" or "iPhone" will not filter).
-- Embeddings are rebuilt at every start.
+Answers include citations and a confidence rating, or return
+`insufficient_context`. An answer with an unverifiable quote is refused.
+
+## Run it (Windows PowerShell, Python 3.10+)
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m unittest tests.test_core
+python -m eval.evaluate bm25 dense hybrid rerank
+$env:ANTHROPIC_API_KEY="your-key"
+uvicorn app:app --reload
+```
+Then open http://127.0.0.1:8000/docs.
 
 ## Retrieval results
-
 | Mode   | hit@6 | MRR  |
 |--------|-------|------|
-| bm25   | 9/9   | 0.70 |
-| dense  | 9/9   | 0.93 |
-| hybrid | 9/9   | 0.89 |
-| rerank | 9/9   | 0.94 |
+| bm25   | 15/23 | 0.40 |
+| dense  | 23/23 | 0.70 |
+| hybrid | 17/23 | 0.61 |
+| rerank | 22/23 | 0.71 |
 
-Measured on 9 factual questions, too few to separate dense, hybrid and rerank.
+Measured on 23 test lines (comparison questions count once per company).
+Synonyms were added after seeing failures, so these scores are optimistic.
+Dense and rerank are too close to separate. Hybrid scored below dense alone.
 
-## Failure found and fixed
+## What I found
+- **Split tables lost their headings.** Apple's balance sheet figures had no
+  dates or units in the second chunk. Headings are now repeated on later chunks,
+  though MRR on the first 9 questions fell slightly.
+- **"Headcount" missed in every mode.** The filing says "employees". Adding
+  synonyms to the query fixed both Apple headcount questions.
+- **A wider reranker shortlist did not help.** Raising it from 30 to 60
+  candidates left the scores unchanged, so I reverted it.
 
-The second chunk of Apple's balance sheet (page 34) had figures but no title,
-units or dates. Table headings are now repeated on later chunks from the same
-page. BM25 still found all 9 answers, but its MRR was lower after the change.
+## Known limits
+- Tables are read as plain text.
+- The synonym list is hand-written and covers only a few terms.
+- A verified quote proves the text exists, not that it supports the answer.
+- `confidence` is the model's own rating and is not calibrated.
+- Company filtering works only when the company is named.
+- Embeddings are rebuilt at every start.
+- The live API and refusal behaviour have not been evaluated yet.
+
+## Data
+PDFs are copies from [FinanceBench](https://github.com/patronus-ai/financebench).

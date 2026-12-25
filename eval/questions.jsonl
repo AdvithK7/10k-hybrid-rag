@@ -7,3 +7,17 @@
 {"question": "How many employees did Amazon have at the end of 2022?", "company": "AMAZON", "must_contain": "1,541,000"}
 {"question": "What were AWS segment sales for Amazon?", "company": "AMAZON", "must_contain": "80,096"}
 {"question": "What was the value of Amazon's investment in Rivian?", "company": "AMAZON", "must_contain": "Rivian"}
+{"question": "What was Apple's headcount?", "company": "APPLE", "must_contain": "164,000"}
+{"question": "How much money did Apple put into developing new products?", "company": "APPLE", "must_contain": "26,251"}
+{"question": "What was Apple's bottom-line profit in fiscal 2022?", "company": "APPLE", "must_contain": "99,803"}
+{"question": "How much stock of unsold goods was Apple holding?", "company": "APPLE", "must_contain": "4,946"}
+{"question": "What was Apple's book value to its owners?", "company": "APPLE", "must_contain": "50,672"}
+{"question": "How much long-dated borrowing did Apple carry?", "company": "APPLE", "must_contain": "98,959"}
+{"question": "How big is Microsoft's workforce?", "company": "MICROSOFT", "must_contain": "221,000"}
+{"question": "How much did Microsoft bring in from sales overall?", "company": "MICROSOFT", "must_contain": "211,915"}
+{"question": "What did Amazon's cloud computing arm earn in revenue?", "company": "AMAZON", "must_contain": "80,096"}
+{"question": "What was the staff count of the iPhone maker?", "company": "APPLE", "must_contain": "164,000"}
+{"question": "Compare Apple and Microsoft research spending.", "company": "APPLE", "must_contain": "26,251"}
+{"question": "Compare Apple and Microsoft research spending.", "company": "MICROSOFT", "must_contain": "27,195"}
+{"question": "Who has more employees, Amazon or Microsoft?", "company": "AMAZON", "must_contain": "1,541,000"}
+{"question": "Who has more employees, Amazon or Microsoft?", "company": "MICROSOFT", "must_contain": "221,000"}

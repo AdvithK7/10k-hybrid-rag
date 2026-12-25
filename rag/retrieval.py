@@ -39,6 +39,12 @@ def rrf(rankings, k=60):
             scores[i] += 1 / (k + rank)
     return sorted(scores, key=scores.get, reverse=True)
 
+SYNONYMS = {
+    "headcount": "employees full-time",
+    "staff count": "employees full-time",
+    "workforce": "employees full-time",
+}
+
 class Retriever:
     def __init__(self, chunks, mode="hybrid"):
         """mode: bm25 | dense | hybrid | rerank"""
@@ -62,6 +68,9 @@ class Retriever:
         return [int(i) for i in order if int(i) in allowed][:k]
 
     def search(self, query, top_k=6):
+        for term, extra in SYNONYMS.items():
+            if term in query.lower():
+                query = f"{query} {extra}"
         named = {c.company for c in self.chunks if c.company.lower() in query.lower()}
         allowed = {i for i, c in enumerate(self.chunks) if not named or c.company in named}
         # With several companies, retrieve for each so one cannot crowd out the rest.
