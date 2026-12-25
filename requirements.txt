@@ -1,0 +1,6 @@
+pypdf
+numpy
+pydantic>=2
+fastapi
+uvicorn
+sentence-transformers

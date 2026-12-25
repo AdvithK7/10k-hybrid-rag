@@ -1,0 +1,9 @@
+{"question": "What were Apple's total net sales in fiscal 2022?", "company": "APPLE", "must_contain": "394,328"}
+{"question": "How much did Apple spend on research and development in 2022?", "company": "APPLE", "must_contain": "26,251"}
+{"question": "How many full-time equivalent employees did Apple have?", "company": "APPLE", "must_contain": "164,000"}
+{"question": "What was Microsoft's total revenue in fiscal year 2023?", "company": "MICROSOFT", "must_contain": "211,915"}
+{"question": "How many people did Microsoft employ as of June 2023?", "company": "MICROSOFT", "must_contain": "221,000"}
+{"question": "What did Microsoft spend on research and development in fiscal 2023?", "company": "MICROSOFT", "must_contain": "27,195"}
+{"question": "How many employees did Amazon have at the end of 2022?", "company": "AMAZON", "must_contain": "1,541,000"}
+{"question": "What were AWS segment sales for Amazon?", "company": "AMAZON", "must_contain": "80,096"}
+{"question": "What was the value of Amazon's investment in Rivian?", "company": "AMAZON", "must_contain": "Rivian"}
