@@ -2,3 +2,6 @@
 .venv/
 __pycache__/
 index/
+
+diagnose.py
+inspect_chunks.py
